@@ -1,0 +1,35 @@
+\documentclass[border=0pt]{standalone}
+\input{_preamble}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  core/.style={draw=#1,line width=2.6pt,fill=#1!12,rounded corners=5pt,minimum size=1.5cm,inner sep=0pt,font=\fs{24},text=ink},
+  leg/.style={line width=2.6pt,draw=#1},
+  lab/.style={font=\fs{20},text=muted}]
+\useasboundingbox (0,0) rectangle (41,9.6);
+% ---- naive
+\node[font=\fs{25}\bfseries,text=saeC] at (9.5,9.0) {Naive TXC encoder};
+\node[core=saeC,minimum width=15cm,minimum height=1.9cm] (W) at (9.5,5.4) {$W_{\mathrm{enc}}$};
+\draw[leg=saeC] (W.north) -- ++(0,1.3) node[above,lab] {$m$ features};
+\foreach \i/\l in {0/1,1/2,2/3,4/T}{
+  \pgfmathsetmacro{\xx}{3.2+\i*3.15}
+  \draw[leg=saeC] (\xx,4.45) -- (\xx,3.2) node[below,font=\fs{22},text=ink] {$\vx_{\l}$};
+}
+\node[font=\fs{26},text=ink] at (12.65,2.7) {$\cdots$};
+\node[font=\fs{25},text=ink] at (9.5,0.8) {$T\,d\,m$ params};
+% ---- arrow
+\draw[-{Latex[length=6mm,width=5mm]},line width=3pt,draw=ink] (18.6,5.4) -- (20.6,5.4);
+% ---- tensor train
+\node[font=\fs{25}\bfseries,text=txcC] at (30.6,9.0) {Tensor-network encoder};
+\foreach \i/\l in {0/1,1/2,2/3,4/T}{
+  \pgfmathsetmacro{\xx}{22.6+\i*3.6}
+  \node[core=txcC] (A\i) at (\xx,5.4) {$A_{\l}$};
+  \draw[leg=txcC] (A\i.south) -- ++(0,-1.0) node[below,font=\fs{22},text=ink] {$\vx_{\l}$};
+}
+\node[font=\fs{26},text=ink] (dots) at (A2.east) [xshift=1.05cm] {$\cdots$};
+\draw[leg=txcC] (A0) -- (A1) node[midway,above,lab] {$\chi$};
+\draw[leg=txcC] (A1) -- (A2) node[midway,above,lab] {$\chi$};
+\draw[leg=txcC] (A2.east) -- ++(0.35,0); \draw[leg=txcC] (A4.west) -- ++(-0.35,0);
+\draw[leg=txcC] (A4.north) -- ++(0,1.3) node[above,lab] {$m$ features};
+\node[font=\fs{25},text=ink] at (30.6,0.8) {$T\,d\,\chi^{2}+\chi\,m$ params};
+\end{tikzpicture}
+\end{document}

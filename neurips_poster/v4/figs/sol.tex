@@ -1,0 +1,41 @@
+\documentclass[border=0pt]{standalone}
+\input{_preamble}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>={Latex[length=5.5mm,width=4.2mm]},
+  chip/.style={draw=ink,line width=2pt,rounded corners=6pt,fill=white,minimum width=2.9cm,minimum height=2.2cm,inner sep=0pt,font=\fs{30},text=ink},
+  arr/.style={->,line width=2.6pt,draw=#1}]
+\useasboundingbox (0,0) rectangle (64,12.5);
+\def\cell#1#2#3#4{\draw[draw=#3,line width=1.6pt,fill=#4,rounded corners=2pt] (#1,#2) rectangle ++(0.66,0.8);}
+\draw[draw=txcC,line width=2pt,fill=txcFill,rounded corners=12pt] (0.05,0.05) rectangle (35.4,12.45);
+\node[font=\fs{27}\bfseries,text=txcC,anchor=north west] at (0.7,12.0) {Temporal crosscoder};
+\foreach \i/\v in {0/1,1/3,2/0,3/2,4/4}{
+  \pgfmathsetmacro{\cx}{4.2+\i*6.75}
+  \node[chip] (c\i) at (\cx,2.4) {$\vx_{t+\i}$};
+  \node[font=\fs{22},text=muted] at (\cx,0.75) {value $\v$};
+}
+\foreach \i/\j in {0/1,1/2,2/3,3/4}{
+  \draw[->,line width=2.2pt,draw=txcC] ([xshift=0.15cm]c\i.east) -- ([xshift=-0.15cm]c\j.west)
+    node[midway,above=1pt,font=\fs{22}\bfseries,text=txcC] {$+2$};
+}
+% one shared code
+\foreach \c in {0,...,19}{
+  \pgfmathsetmacro{\xx}{9.7+\c*0.8}
+  \def\cf{white}
+  \ifnum\c=4 \def\cf{txcC}\fi \ifnum\c=9 \def\cf{txcC}\fi \ifnum\c=15 \def\cf{txcC}\fi
+  \cell{\xx}{8.2}{txcC}{\cf}
+}
+\draw[draw=txcC,line width=2.4pt,rounded corners=6pt] (9.45,7.95) rectangle (25.85,9.25);
+\node[font=\fs{26},text=ink,anchor=west] at (26.2,8.6) {one code $\vu_t$};
+\foreach \i in {0,...,4}{
+  \pgfmathsetmacro{\cx}{4.2+\i*6.75}
+  \pgfmathsetmacro{\ax}{12.6+\i*2.6}
+  \draw[arr=txcC] (\cx,3.65) -- (\ax,7.75);
+}
+% right
+\node[fill=txcC,rounded corners=8pt,minimum width=12cm,minimum height=2.6cm,font=\fs{36}\bfseries,text=white] at (49.7,9.0) {secret $=2$};
+\node[align=left,font=\fs{27},text=ink,anchor=west,text width=26.5cm] at (37.0,4.1)
+  {One sparse code is shared across a window of tokens, trained to reconstruct all of them:\\[0.25cm]
+   the {\bfseries step between tokens} becomes a feature.};
+\node[font=\fs{25},text=muted] at (49.7,0.9) {$\vu_t=\sigma\big(\textstyle\sum_{\tau}W^{(\tau)}_{\mathrm{enc}}\vx_{t+\tau}+b\big),\quad \hat{\vx}_{t+\tau}=W^{(\tau)}_{\mathrm{dec}}\vu_t$};
+\end{tikzpicture}
+\end{document}

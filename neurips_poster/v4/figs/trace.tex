@@ -1,0 +1,63 @@
+% Backtracking detection set-up, poster v3 (1:1: 58 x 15.5 cm). Illustrative trace (not a dataset example).
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[helvet]{sfmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\definecolor{ink}{HTML}{14171C}
+\definecolor{muted}{HTML}{4A5360}
+\definecolor{greyLine}{HTML}{9CA3AF}
+\definecolor{greyFill}{HTML}{F3F4F6}
+\definecolor{txcC}{HTML}{2468B4}
+\definecolor{txcFill}{HTML}{E8F0FA}
+\definecolor{btC}{HTML}{9E1B1B}
+\definecolor{btFill}{HTML}{FBE9E7}
+\newcommand{\fs}[1]{\fontsize{#1}{#1}\selectfont}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,>={Latex[length=6.5mm,width=4.8mm]},
+  tk/.style={draw=greyLine,line width=2.2pt,rounded corners=6pt,fill=white,minimum width=1.9cm,minimum height=2.3cm,
+             inner xsep=0.3cm,font=\fs{31},text=ink,anchor=west},
+  win/.style={tk,draw=txcC,fill=txcFill,line width=3pt},
+  bt/.style={tk,draw=btC,fill=btFill,line width=3pt},
+  off/.style={font=\fs{22},text=muted},
+  dots/.style={tk,draw=none,fill=none}]
+\useasboundingbox (0,0) rectangle (58,15.5);
+\draw[draw=greyLine,line width=2pt,fill=greyFill,rounded corners=12pt] (0.05,0.05) rectangle (57.95,15.45);
+\def\y{7.6}
+\coordinate (p0) at (0.75,\y);
+\def\prev{p0}
+\foreach \w [count=\i] in {so,the,area,is,6,$\times$,4,$=$,24,square,units,.}{
+  \pgfmathtruncatemacro{\o}{\i-13}
+  \ifnum\i<6 \def\sty{win}\else\def\sty{tk}\fi
+  \ifnum\i=1 \def\gap{0cm}\else\def\gap{0.24cm}\fi
+  \node[\sty,right=\gap of \prev.east,anchor=west] (p\i) {\strut\w};
+  \node[off,below=0.22cm of p\i] {$\o$};
+  \xdef\prev{p\i}
+}
+\def\prev{p12}
+\foreach \w [count=\i] in {Wait,{,},the,base,was,5,\dots}{
+  \ifnum\i=1 \def\gap{1.0cm}\else\def\gap{0.24cm}\fi
+  \ifnum\i=7 \def\sty{dots}\else\def\sty{bt}\fi
+  \node[\sty,right=\gap of \prev.east,anchor=west] (s\i) {\strut\w};
+  \xdef\prev{s\i}
+}
+% window bracket
+\draw[decorate,decoration={brace,amplitude=13pt},line width=3pt,draw=txcC]
+  ([yshift=0.35cm]p1.north west) -- ([yshift=0.35cm]p5.north east)
+  node[midway,above=19pt,font=\fs{30}\bfseries,text=txcC,align=center] {TXC: one sparse code\\for the whole window};
+% per-token readout
+\draw[<-,line width=2.6pt,draw=muted] ([yshift=-1.3cm]p5.south) -- ++(0,-1.05)
+  node[below=3pt,font=\fs{26},text=muted,align=center] {per-token SAEs:\\last token only};
+% gap
+\draw[decorate,decoration={brace,amplitude=11pt,mirror},line width=2.2pt,draw=muted]
+  ([yshift=-1.35cm]p6.south west) -- ([yshift=-1.35cm]p12.south east)
+  node[midway,below=15pt,font=\fs{26},text=muted] {not read by any probe};
+% target
+\draw[decorate,decoration={brace,amplitude=13pt},line width=3pt,draw=btC]
+  ([yshift=0.35cm]s1.north west) -- ([yshift=0.35cm]s6.north east)
+  node[midway,above=19pt,font=\fs{30}\bfseries,text=btC,align=center] {will the next sentence\\backtrack?};
+\path (s7.east) node[coordinate] (endpt) {};
+\end{tikzpicture}
+\end{document}
