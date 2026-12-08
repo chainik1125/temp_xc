@@ -1,0 +1,26 @@
+% Row 3 right: a real backtracking example. Sentences 10-15 of trace geometry_000 (idx 30),
+% DeepSeek-R1-Distill-Llama-8B, results/ward_backtracking/sentence_labels.json. 30 x 17.5 cm.
+\documentclass[border=0pt]{standalone}
+\input{_preamble}
+\definecolor{btC}{HTML}{9E1B1B}
+\definecolor{btFill}{HTML}{FBE9E7}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  s/.style={draw=greyLine,line width=2pt,rounded corners=6pt,fill=white,text width=25.4cm,inner xsep=0.5cm,
+            inner ysep=0.35cm,font=\fontsize{29}{36}\selectfont,text=ink,anchor=north west,align=left},
+  bt/.style={s,draw=btC,fill=btFill,line width=3.5pt}]
+\useasboundingbox (0,0) rectangle (30,17.5);
+\draw[draw=greyLine,line width=2pt,fill=greyFill,rounded corners=12pt] (0.05,0.05) rectangle (29.95,17.45);
+\node[font=\fontsize{27}{32}\selectfont\bfseries,text=ink,anchor=north west] at (0.8,16.9) {Real trace \textperiodcentered\ ``What is the area of a 13--14--15 triangle?''};
+\node[s] (a) at (2.8,15.0) {Let me check if it's a right-angled triangle.};
+\node[s] (b) at (2.8,13.0) {Using the Pythagorean theorem:};
+\node[s] (c) at (2.8,11.0) {$13^2 + 14^2 = 169 + 196 = 365$};
+\node[s] (d) at (2.8,9.0) {$15^2 = 225$};
+\node[bt] (e) at (2.8,6.6) {\textbf{Wait, 365 $\neq$ 225, so it's not a right-angled triangle.}};
+\node[s,text=muted] (f) at (2.8,2.9) {Hmm, okay, so I need to calculate the area another way.};
+\draw[decorate,decoration={brace,amplitude=12pt,mirror},line width=3pt,draw=txcC]
+  ([xshift=-0.4cm]a.north west) -- ([xshift=-0.4cm]d.south west)
+  node[midway,left=18pt,font=\fontsize{24}{28}\selectfont\bfseries,text=txcC,rotate=90,anchor=south] {context};
+\node[font=\fontsize{24}{28}\selectfont\bfseries,text=btC,anchor=north east] at (e.south east) [yshift=-0.15cm] {labelled: backtracking};
+\end{tikzpicture}
+\end{document}

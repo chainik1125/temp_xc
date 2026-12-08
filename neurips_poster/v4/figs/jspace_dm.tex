@@ -1,0 +1,75 @@
+% "Directed modulation" -- vector redraw (wide layout, 1:1 with the poster: 42 x 9.3 cm) of the panel in
+% Anthropic (2026), "Verbalizable Representations Form a Global Workspace in Language Models", Transformer Circuits.
+% Colours sampled from the original figure. Compile: pdflatex jspace_dm.tex
+\documentclass[border=0pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[varqu]{zi4}  % Inconsolata for the monospace text
+\usepackage{textcomp}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\definecolor{ink}{HTML}{14171C}
+\definecolor{muted}{HTML}{4A5360}
+\definecolor{boxFill}{HTML}{FAFAFA}
+\definecolor{boxLine}{HTML}{E0E0E0}
+\definecolor{monoText}{HTML}{4A4A4A}
+\definecolor{thinkFill}{HTML}{FBF4E5}
+\definecolor{thinkLine}{HTML}{D4A265}
+\definecolor{arrowGrey}{HTML}{ADADAD}
+\definecolor{critter}{HTML}{CD8460}
+\newcommand{\fs}[1]{\fontsize{#1}{#1}\selectfont}
+\newcommand{\mono}{\ttfamily\fs{29}\color{monoText}}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  word/.style={font=\ttfamily\fs{29},text=monoText,inner sep=3pt},
+  hop/.style={-{Stealth[length=4.5mm,width=3.6mm]},line width=2.2pt,draw=arrowGrey}]
+\useasboundingbox (0,0) rectangle (42,9.3);
+
+% ---- label
+\node[anchor=north west,font=\bfseries\fs{30},text=ink,inner sep=0pt] at (0.15,9.25) {Directed modulation};
+
+% ---- prompt
+\draw[fill=boxFill,draw=boxLine,line width=2pt,rounded corners=10pt] (0.15,3.55) rectangle (15.55,7.75);
+\node[anchor=west,align=left,inner sep=0pt,font=\mono] at (0.75,5.65)
+  {Compute 3\textsuperscript{2} \textminus{} 2 while writing\\[0.32cm]\textquotedblleft The old painting hung.\kern-0.22em.\kern-0.22em.\textquotedblright};
+
+% ---- the model's thought (dashed ellipse)
+\node[ellipse,draw=thinkLine,fill=thinkFill,dashed,dash pattern=on 9pt off 6pt,line width=2.6pt,
+      minimum width=24.0cm,minimum height=5.1cm] (E) at (29.15,6.45) {};
+\node[word] (w1) at (20.55,5.85) {math};
+\node[word] (w2) at (24.25,7.35) {calc};
+\node[word] (w3) at (28.05,5.55) {nine};
+\node[word] (w4) at (32.35,7.35) {seven};
+\node[word] (w5) at (37.05,5.85) {equals};
+\draw[hop] (w1.east) to[out=45,in=200] (w2.west);
+\draw[hop] (w2.east) to[out=-25,in=160] (w3.west);
+\draw[hop] (w3.east) to[out=45,in=200] (w4.west);
+\draw[hop] (w4.east) to[out=-25,in=160] (w5.west);
+
+% ---- thought bubbles rising from the character
+\draw[fill=thinkFill,draw=thinkLine,line width=2.4pt] (18.95,2.85) circle (0.2);
+\draw[fill=thinkFill,draw=thinkLine,line width=2.4pt] (19.75,3.75) circle (0.36);
+
+% ---- pixel character (grid unit u = 0.22 cm; 11 x 8.7 units)
+\begin{scope}[shift={(15.95,0.45)},x=0.22cm,y=-0.22cm,yshift=1.92cm]
+  \fill[critter] (1,0) rectangle (10,6.5);      % body
+  \fill[critter] (0,2) rectangle (1,4.3);       % left nub
+  \fill[critter] (10,2) rectangle (11,4.3);     % right nub
+  \foreach \lx in {1,3,7,9}{\fill[critter] (\lx,6.5) rectangle (\lx+1,8.7);}  % legs
+  \fill[black!93] (2,2.1) rectangle (3,3.1);    % eyes
+  \fill[black!93] (8,2.1) rectangle (9,3.1);
+\end{scope}
+
+% ---- reply bubble with a tail toward the character
+\draw[fill=boxFill,draw=boxLine,line width=2pt,line join=round] (20.75,1.95) -- (20.05,1.5) -- (20.75,1.05);
+\draw[fill=boxFill,draw=boxLine,line width=2pt,rounded corners=10pt] (20.7,0.15) rectangle (37.3,3.15);
+\fill[boxFill] (20.79,1.86) -- (20.2,1.5) -- (20.79,1.14) -- cycle;
+\node[anchor=west,align=left,inner sep=0pt,font=\mono] at (21.3,1.65)
+  {Assistant: The old painting\\[0.32cm]hung crookedly on the wall.};
+
+% ---- credit
+\node[anchor=north west,align=left,inner sep=0pt,font=\fs{19},text=muted] at (0.15,2.95)
+  {Adapted from Anthropic (2026), \textit{Verbalizable}\\[2pt]\textit{Representations Form a Global Workspace}\\[2pt]\textit{in Language Models}, Transformer Circuits.};
+\end{tikzpicture}
+\end{document}

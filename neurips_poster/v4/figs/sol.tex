@@ -1,41 +1,47 @@
+% Row 2 right: SAE vs TXC, each with its equation. 64 x 13 cm.
 \documentclass[border=0pt]{standalone}
 \input{_preamble}
 \begin{document}
-\begin{tikzpicture}[x=1cm,y=1cm,>={Latex[length=5.5mm,width=4.2mm]},
-  chip/.style={draw=ink,line width=2pt,rounded corners=6pt,fill=white,minimum width=2.9cm,minimum height=2.2cm,inner sep=0pt,font=\fs{30},text=ink},
-  arr/.style={->,line width=2.6pt,draw=#1}]
-\useasboundingbox (0,0) rectangle (64,12.5);
-\def\cell#1#2#3#4{\draw[draw=#3,line width=1.6pt,fill=#4,rounded corners=2pt] (#1,#2) rectangle ++(0.66,0.8);}
-\draw[draw=txcC,line width=2pt,fill=txcFill,rounded corners=12pt] (0.05,0.05) rectangle (35.4,12.45);
-\node[font=\fs{27}\bfseries,text=txcC,anchor=north west] at (0.7,12.0) {Temporal crosscoder};
-\foreach \i/\v in {0/1,1/3,2/0,3/2,4/4}{
-  \pgfmathsetmacro{\cx}{4.2+\i*6.75}
-  \node[chip] (c\i) at (\cx,2.4) {$\vx_{t+\i}$};
-  \node[font=\fs{22},text=muted] at (\cx,0.75) {value $\v$};
+\begin{tikzpicture}[x=1cm,y=1cm,>={Latex[length=5mm,width=4mm]},
+  tok/.style={draw=ink,line width=2pt,rounded corners=5pt,minimum width=2.9cm,minimum height=1.7cm,inner sep=0pt,font=\fs{27},text=ink},
+  rec/.style={tok,dashed,fill=white},
+  arr/.style={->,line width=2.4pt,draw=#1},
+  eq/.style={font=\fs{29},text=ink,anchor=west},
+  ttl/.style={font=\fs{30}\bfseries,anchor=north west}]
+\useasboundingbox (0,0) rectangle (64,13);
+\def\cell#1#2#3#4{\draw[draw=#3,line width=1.5pt,fill=#4,rounded corners=2pt] (#1,#2) rectangle ++(0.6,0.72);}
+% ---------------- SAE panel
+\draw[draw=greyLine,line width=2pt,fill=greyFill,rounded corners=12pt] (0.05,0.05) rectangle (31.4,12.95);
+\node[ttl,text=saeC] at (0.7,12.4) {Sparse autoencoder (SAE)};
+\foreach \k/\lab/\col/\lit in {0/{t}/violet!15/1, 1/{t+1}/blue!12/3, 2/{t+2}/yellow!22/0}{
+  \pgfmathsetmacro{\cx}{2.6+\k*4.0}
+  \node[tok,fill=\col] at (\cx,1.6) {$\vx_{\lab}$};
+  \foreach \c in {0,...,3}{ \pgfmathsetmacro{\xx}{\cx-1.38+\c*0.72}
+    \ifnum\c=\lit \def\cf{saeC}\else\def\cf{white}\fi \cell{\xx}{5.55}{saeC}{\cf} }
+  \node[rec] at (\cx,9.6) {$\hat{\vx}_{\lab}$};
+  \draw[arr=saeC] (\cx,2.5) -- (\cx,5.4);
+  \draw[arr=saeC] (\cx,6.45) -- (\cx,8.7);
 }
-\foreach \i/\j in {0/1,1/2,2/3,3/4}{
-  \draw[->,line width=2.2pt,draw=txcC] ([xshift=0.15cm]c\i.east) -- ([xshift=-0.15cm]c\j.west)
-    node[midway,above=1pt,font=\fs{22}\bfseries,text=txcC] {$+2$};
+\node[eq] at (13.4,8.1) {$\vu_t=\sigma\!\left(W_{\mathrm{enc}}\,\vx_t+b\right)$};
+\node[eq] at (13.4,5.9) {$\hat{\vx}_t=W_{\mathrm{dec}}\,\vu_t$};
+\node[font=\fs{26}\bfseries,text=saeC,anchor=west] at (13.4,2.6) {one sparse code per token};
+% ---------------- TXC panel
+\draw[draw=txcC,line width=2pt,fill=txcFill,rounded corners=12pt] (32.6,0.05) rectangle (63.95,12.95);
+\node[ttl,text=txcC] at (33.25,12.4) {Temporal crosscoder (TXC)};
+\foreach \c in {0,...,13}{ \pgfmathsetmacro{\xx}{34.0+\c*0.72}
+  \def\cf{white} \ifnum\c=2 \def\cf{txcC}\fi \ifnum\c=7 \def\cf{txcC}\fi \ifnum\c=11 \def\cf{txcC}\fi
+  \cell{\xx}{5.55}{txcC}{\cf} }
+\draw[draw=txcC,line width=2.2pt,rounded corners=5pt] (33.8,5.35) rectangle (44.2,6.47);
+\foreach \k/\lab/\col in {0/{t}/violet!15, 1/{t+1}/blue!12, 2/{t+2}/yellow!22}{
+  \pgfmathsetmacro{\cx}{35.15+\k*4.0}
+  \pgfmathsetmacro{\ax}{36.6+\k*2.6}
+  \node[tok,fill=\col] at (\cx,1.6) {$\vx_{\lab}$};
+  \node[rec] at (\cx,9.6) {$\hat{\vx}_{\lab}$};
+  \draw[arr=txcC] (\cx,2.5) -- (\ax,5.25);
+  \draw[arr=txcC] (\ax,6.6) -- (\cx,8.7);
 }
-% one shared code
-\foreach \c in {0,...,19}{
-  \pgfmathsetmacro{\xx}{9.7+\c*0.8}
-  \def\cf{white}
-  \ifnum\c=4 \def\cf{txcC}\fi \ifnum\c=9 \def\cf{txcC}\fi \ifnum\c=15 \def\cf{txcC}\fi
-  \cell{\xx}{8.2}{txcC}{\cf}
-}
-\draw[draw=txcC,line width=2.4pt,rounded corners=6pt] (9.45,7.95) rectangle (25.85,9.25);
-\node[font=\fs{26},text=ink,anchor=west] at (26.2,8.6) {one code $\vu_t$};
-\foreach \i in {0,...,4}{
-  \pgfmathsetmacro{\cx}{4.2+\i*6.75}
-  \pgfmathsetmacro{\ax}{12.6+\i*2.6}
-  \draw[arr=txcC] (\cx,3.65) -- (\ax,7.75);
-}
-% right
-\node[fill=txcC,rounded corners=8pt,minimum width=12cm,minimum height=2.6cm,font=\fs{36}\bfseries,text=white] at (49.7,9.0) {secret $=2$};
-\node[align=left,font=\fs{27},text=ink,anchor=west,text width=26.5cm] at (37.0,4.1)
-  {One sparse code is shared across a window of tokens, trained to reconstruct all of them:\\[0.25cm]
-   the {\bfseries step between tokens} becomes a feature.};
-\node[font=\fs{25},text=muted] at (49.7,0.9) {$\vu_t=\sigma\big(\textstyle\sum_{\tau}W^{(\tau)}_{\mathrm{enc}}\vx_{t+\tau}+b\big),\quad \hat{\vx}_{t+\tau}=W^{(\tau)}_{\mathrm{dec}}\vu_t$};
+\node[eq] at (45.4,8.1) {$\vu_t=\sigma\!\Big(\textstyle\sum_{\tau}W^{(\tau)}_{\mathrm{enc}}\,\vx_{t+\tau}+b\Big)$};
+\node[eq] at (45.4,5.9) {$\hat{\vx}_{t+\tau}=W^{(\tau)}_{\mathrm{dec}}\,\vu_t$};
+\node[font=\fs{26}\bfseries,text=txcC,anchor=west] at (45.4,2.6) {one sparse code per window};
 \end{tikzpicture}
 \end{document}

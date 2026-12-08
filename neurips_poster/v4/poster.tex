@@ -67,45 +67,43 @@
 \end{tcolorbox}
 \end{textblock*}
 
-% =====================================================================  ROW 2: PROBLEM | SOLUTION (y 18.6 -- 36.6)
+% =====================================================================  ROW 2: PROBLEM | SOLUTION (y 18.6 -- 35.1)
 \begin{textblock*}{67.4cm}(1.8cm,18.6cm)
-\begin{pbox}{67.4cm}{18cm}{title={The problem: traditional SAEs only find features at a single token}}
-  \includegraphics[width=64cm]{prob.pdf}
+\begin{pbox}{67.4cm}{16.5cm}{title={The problem: traditional SAEs only find features at a single token}}
+  \includegraphics[height=11.4cm]{prob.pdf}
 \end{pbox}
 \end{textblock*}
 \begin{textblock*}{67.4cm}(70.8cm,18.6cm)
-\begin{pbox}{67.4cm}{18cm}{title={Solution: use temporal crosscoders to discover cross-sequence features}}
-  \includegraphics[width=64cm]{sol.pdf}
+\begin{pbox}{67.4cm}{16.5cm}{title={Solution: use temporal crosscoders to discover cross-sequence features}}
+  \includegraphics[height=11.4cm]{sol.pdf}
 \end{pbox}
 \end{textblock*}
 
-% =====================================================================  ROW 3: SYNTHETIC | IN THE WILD (y 37.6 -- 71.8)
-\begin{textblock*}{67.4cm}(1.8cm,37.6cm)
-\begin{pbox}{67.4cm}{34.2cm}{title={In synthetic settings, we can \emph{prove} that temporal\\crosscoders recover multi-token features}}
-  \begin{minipage}[c]{42.5cm}\centering
-    \includegraphics[width=42.5cm]{fig_shamir.pdf}\par\vspace{0.6cm}
-    \fine{Shamir secret sharing (mod 11): any $h$ consecutive tokens carry zero information about the secret,
-    so no per-token dictionary can beat chance; $h{+}1$ tokens determine it. Linear probe on the codes; 3 seeds.}
+% =====================================================================  ROW 3: SYNTHETIC | IN THE WILD (y 36.1 -- 71.8)
+\begin{textblock*}{67.4cm}(1.8cm,36.1cm)
+\begin{pbox}{67.4cm}{35.7cm}{title={In synthetic settings, we can \emph{prove} that temporal\\crosscoders recover multi-token features}}
+  \begin{minipage}[c]{31.6cm}\centering
+    \parbox[c][3.2cm][c]{31.6cm}{\centering\subq{In Shamir secret sharing\\we can prove a local bound}}\par\vspace{0.4cm}
+    \includegraphics[width=31.6cm]{fig_shamir.pdf}
   \end{minipage}\hfill\vdivider{25cm}\hfill
-  \begin{minipage}[c]{21cm}\centering
-    \includegraphics[width=21cm]{fig_synth_summary.pdf}\par\vspace{0.6cm}
-    \fine{Min-max over the four dictionaries per task (paper Fig.~1c), averaged; raw scores under each name.}
+  \begin{minipage}[c]{31.6cm}\centering
+    \parbox[c][3.2cm][c]{31.6cm}{\centering\subq{And TXCs continue to outperform\\on other synthetic temporal tasks}}\par\vspace{0.4cm}
+    \includegraphics[width=31.6cm]{fig_synth_summary.pdf}
   \end{minipage}
 \end{pbox}
 \end{textblock*}
 
-\begin{textblock*}{67.4cm}(70.8cm,37.6cm)
-\begin{pbox}{67.4cm}{34.2cm}{title={In the wild, TXCs outperform on temporal tasks:\\a backtrack is predictable 8--12 tokens early}}
-  \begin{minipage}[c]{42.5cm}\centering
-    \includegraphics[width=42.5cm]{trace.pdf}\par\vspace{0.5cm}
-    \includegraphics[width=42.5cm]{fig_bt.pdf}\par\vspace{0.4cm}
-    \fine{DeepSeek-R1-Distill-Llama-8B traces: 25{,}204 sentences, 213 problems, 5-fold CV grouped by problem.
-    Width 32K, $k{=}20$, Llama-3.1-8B layer 10. Trace is illustrative.}
-  \end{minipage}\hfill\vdivider{25cm}\hfill
-  \begin{minipage}[c]{21cm}\centering
-    \includegraphics[width=21cm]{fig_wild_summary.pdf}\par\vspace{0.6cm}
-    \fine{Same normalisation. Off the temporal axis T-SAE leads; TXC matches it on concept probing (AUC 0.90).}
-  \end{minipage}
+\begin{textblock*}{67.4cm}(70.8cm,36.1cm)
+\begin{pbox}{67.4cm}{35.7cm}{title={In the wild, TXCs outperform on temporal tasks:\\detecting and steering backtracking}}
+  \begin{minipage}[c]{30cm}\centering
+    \includegraphics[width=30cm]{example.pdf}
+  \end{minipage}\hfill\vdivider{16cm}\hfill
+  \begin{minipage}[c]{33cm}\centering
+    \includegraphics[width=33cm]{fig_bt_numbers.pdf}
+  \end{minipage}\par\vspace{0.7cm}
+  {\color{rule}\rule{\linewidth}{3pt}}\par\vspace{0.5cm}
+  \subq{Across real-world settings, TXC and T-SAE are best}\vspace{0.3cm}
+  \includegraphics[width=64cm]{fig_real_evals.pdf}
 \end{pbox}
 \end{textblock*}
 
@@ -113,15 +111,13 @@
 \begin{textblock*}{136.4cm}(1.8cm,72.8cm)
 \begin{pbox}{136.4cm}{15.6cm}{title={Further work}, top=0.5cm, bottom=0.5cm}
   \begin{minipage}[c][11.0cm][c]{42.4cm}\centering
-    \subq{Can temporal features be added to the J-space?}\vspace{0.4cm}
-    % TODO(Dmitry): J-space figure
-    \tikz\node[draw=rule,line width=3pt,dashed,rounded corners=0.5cm,minimum width=36cm,minimum height=7.8cm,
-      font=\fs{30}{36},text=muted,align=center]{J-space figure\\(to come)};
+    \subq{Can temporal features be added to the J-space?}\vspace{0.2cm}
+    \includegraphics[width=41.6cm]{jspace_dm.pdf}
   \end{minipage}\hfill\vdivider{10.5cm}\hfill
   \begin{minipage}[c][11.0cm][c]{42.4cm}\centering
-    \subq{Can TXCs be combined with T-SAEs?}\vspace{0.1cm}
-    \includegraphics[height=8.6cm]{fig_rose.pdf}\par
-    \fine{Each task scaled so the best of the three is 1 (chance or worst baseline is 0).}
+    \subq{Can TXCs be combined with T-SAEs?}\vspace{-0.2cm}
+    \includegraphics[height=9.4cm]{fig_rose.pdf}\par
+    \fine{Paper Fig.~1c (min-max per task) plus backtracking detection; TFA has no detection run.}
   \end{minipage}\hfill\vdivider{10.5cm}\hfill
   \begin{minipage}[c][11.0cm][c]{42.4cm}\centering
     \subq{Can tensor networks extend TXCs to much larger windows?}\vspace{0.3cm}

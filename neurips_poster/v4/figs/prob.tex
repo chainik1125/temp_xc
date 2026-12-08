@@ -1,30 +1,32 @@
+% Row 2 left: the general problem (dispersed features). Illustrative schematic, 64 x 13 cm.
 \documentclass[border=0pt]{standalone}
 \input{_preamble}
 \begin{document}
-\begin{tikzpicture}[x=1cm,y=1cm,>={Latex[length=5.5mm,width=4.2mm]},
-  chip/.style={draw=ink,line width=2pt,rounded corners=6pt,fill=white,minimum width=2.9cm,minimum height=2.2cm,inner sep=0pt,font=\fs{30},text=ink},
-  arr/.style={->,line width=2.6pt,draw=#1}]
-\useasboundingbox (0,0) rectangle (64,12.5);
-\def\cell#1#2#3#4{\draw[draw=#3,line width=1.6pt,fill=#4,rounded corners=2pt] (#1,#2) rectangle ++(0.66,0.8);}
-\draw[draw=greyLine,line width=2pt,fill=greyFill,rounded corners=12pt] (0.05,0.05) rectangle (35.4,12.45);
-\node[font=\fs{27}\bfseries,text=saeC,anchor=north west] at (0.7,12.0) {Per-token SAE};
-\foreach \i/\v/\lit in {0/1/2,1/3/0,2/0/3,3/2/1,4/4/2}{
-  \pgfmathsetmacro{\cx}{4.2+\i*6.75}
-  \node[chip] at (\cx,2.4) {$\vx_{t+\i}$};
-  \node[font=\fs{22},text=muted] at (\cx,0.75) {value $\v$};
-  \foreach \c in {0,...,3}{
-    \pgfmathsetmacro{\xx}{\cx-1.53+\c*0.8}
-    \ifnum\c=\lit \def\cf{saeC}\else\def\cf{white}\fi
-    \cell{\xx}{7.6}{saeC}{\cf}
-  }
-  \draw[arr=saeC] (\cx,3.65) -- (\cx,7.4);
-  \node[font=\fs{24},text=ink] at (\cx,9.35) {$\vu_{t+\i}$};
+\begin{tikzpicture}[x=1cm,y=1cm,
+  tk/.style={draw=greyLine,line width=2pt,rounded corners=5pt,fill=white,minimum width=3.3cm,minimum height=1.9cm,inner sep=0pt,font=\fs{28},text=ink}]
+\useasboundingbox (0,0) rectangle (64,13);
+\draw[draw=greyLine,line width=2pt,fill=greyFill,rounded corners=12pt] (0.05,0.05) rectangle (38.6,12.95);
+% tokens
+\foreach \w [count=\i from 0] in {Wait,{,},the,base,was,5,{,},not,6}{
+  \node[tk] (t\i) at (2.65+\i*4.15,7.2) {\strut\w};
 }
-% right: what the SAE can see
-\node[draw=badC,line width=3pt,rounded corners=8pt,fill=white,minimum width=12cm,minimum height=2.6cm,font=\fs{36}\bfseries,text=badC] at (49.7,9.0) {secret $=\;?$};
-\node[align=left,font=\fs{27},text=ink,anchor=west,text width=26.5cm] at (37.0,4.1)
-  {Each code sees one token, and every single token is uniformly random:\\[0.25cm]
-   {\bfseries zero bits} about the secret are available to it.};
-\node[font=\fs{25},text=muted] at (49.7,0.9) {$\vu_t=\sigma(W_{\mathrm{enc}}\vx_t+b)$};
+% dispersed feature spanning the tokens
+\draw[draw=txcC,line width=3pt,fill=txcFill,rounded corners=8pt] (0.9,9.15) rectangle (37.75,11.15);
+\node[font=\fs{28}\bfseries,text=txcC] at (19.3,10.15) {one concept spread over many tokens: \emph{the model is backtracking}};
+% per-token SAE heatmap: a different token-local feature lights up at each position
+\foreach \i/\r in {0/3,1/0,2/4,3/1,4/5,5/2,6/0,7/4,8/2}{
+  \foreach \k in {0,...,5}{
+    \pgfmathsetmacro{\yy}{1.0+\k*0.72}
+    \ifnum\k=\r \def\cf{saeC}\else\def\cf{white}\fi
+    \draw[draw=saeC!45,line width=1.2pt,fill=\cf] (1.25+\i*4.15,\yy) rectangle ++(2.8,0.6);
+  }
+}
+\node[font=\fs{22},text=muted,rotate=90] at (0.55,2.95) {SAE feats};
+% right: text
+\node[align=left,font=\fontsize{31}{39}\selectfont,text=ink,anchor=north west,text width=24cm] at (39.9,12.4)
+  {Behaviours and concepts in language models unfold over several tokens: words, phrases, reasoning steps.\\[0.45cm]
+   An SAE encodes {\bfseries each token independently}, so a dispersed feature is split into unrelated token-local fragments, or missed altogether.};
+\node[align=left,font=\fontsize{22}{27}\selectfont,text=muted,anchor=south west,text width=24cm] at (39.9,0.4)
+  {Illustrative. Motivation shared with T-SAE (Bhalla et al., 2026) and TFA (Lubana et al., 2025).};
 \end{tikzpicture}
 \end{document}
